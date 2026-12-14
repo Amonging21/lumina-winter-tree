@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080b1c">
+  <meta name="description" content="LUMINA 冬夜圣诞树 — 一棵会呼吸、会绽放的电子圣诞树。">
+  <title>LUMINA · 冬夜圣诞树</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="scene-glow scene-glow--a"></div>
+  <div class="scene-glow scene-glow--b"></div>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <header class="topbar">
+    <a href="#" class="brand" aria-label="LUMINA 冬夜圣诞树首页">
+      <span class="brand-mark"><i></i><i></i><i></i></span>
+      <span>LUMINA <b>·</b> WINTER 25</span>
+    </a>
+    <div class="topbar-right">
+      <div class="live-pill"><span class="live-dot"></span><span id="seasonLabel">冬至 · 初雪</span></div>
+      <button class="icon-button sound-toggle" id="audioToggle" aria-label="开启音乐" aria-pressed="false">
+        <span class="audio-bars"><i></i><i></i><i></i><i></i></span>
+      </button>
+      <button class="menu-button" id="aboutButton" aria-label="关于这棵树"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="intro">
+      <p class="eyebrow"><span class="eyebrow-line"></span>一场正在发生的冬夜</p>
+      <h1>让光，<br><em>长成一棵树。</em></h1>
+      <p class="intro-copy">把鼠标靠近，星光会追随你的指尖。点击「绽放一刻」，看一颗种子在雪夜里长出一整片银河。</p>
+      <div class="intro-actions">
+        <button class="primary-button" id="bloomButton"><span class="button-orbit"></span><span id="bloomText">绽放一刻</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></button>
+        <button class="text-button" id="randomizeButton"><span class="shuffle-icon">✦</span> 换一束星光</button>
+      </div>
+      <div class="micro-note"><span class="mouse-icon"></span>拖动树身，旋转你的冬夜</div>
+    </section>
+
+    <section class="tree-stage" aria-label="可互动的粒子圣诞树">
+      <div class="stage-label stage-label--top"><span>LIVE / 01</span><i></i><span id="stageMode">BLOOMING</span></div>
+      <div class="tree-orbit orbit-one"></div>
+      <div class="tree-orbit orbit-two"></div>
+      <div class="tree-floor-glow"></div>
+      <canvas id="treeCanvas" tabindex="0" role="img" aria-label="由闪烁粒子构成的圣诞树，拖动可旋转"></canvas>
+      <div class="tree-star" aria-hidden="true"><span></span></div>
+      <div class="tree-caption"><span class="caption-rule"></span><span>THE GIFT OF LIGHT</span><span class="caption-rule"></span></div>
+      <div class="hint-chip" id="hintChip"><span>✦</span><b>小彩蛋</b><em>点一下树顶</em></div>
+    </section>
+
+    <aside class="side-panel">
+      <div class="panel-card countdown-card">
+        <div class="card-top"><span>距离圣诞还有</span><span class="card-icon">◌</span></div>
+        <div class="countdown" id="countdown"><strong>12</strong><i>天</i><strong>04</strong><i>时</i><strong>28</strong><i>分</i></div>
+        <div class="countdown-note"><span class="tiny-spark"></span><span id="countdownNote">今晚的雪，会准时抵达</span></div>
+      </div>
+      <div class="panel-card time-card">
+        <div class="card-top"><span>冬夜时间</span><span class="time-readout" id="timeReadout">23:47</span></div>
+        <input type="range" id="timeSlider" min="0" max="1439" value="1427" aria-label="调整冬夜时间">
+        <div class="range-labels"><span>黄昏</span><span>深夜</span><span>黎明</span></div>
+        <p id="timeCaption">银河正穿过屋檐，适合许一个愿。</p>
+      </div>
+      <div class="panel-card palette-card">
+        <div class="card-top"><span>星光配色</span><span class="palette-name" id="paletteName">极光</span></div>
+        <div class="palette-swatches" id="paletteSwatches">
+          <button class="swatch swatch--aurora active" data-palette="aurora" aria-label="极光配色"></button>
+          <button class="swatch swatch--candy" data-palette="candy" aria-label="糖果配色"></button>
+          <button class="swatch swatch--ember" data-palette="ember" aria-label="炉火配色"></button>
+          <button class="swatch swatch--moon" data-palette="moon" aria-label="月光配色"></button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-left"><span class="footer-snow">✳</span><span>愿每一束光，都有人回应</span></div>
+    <div class="footer-right"><span id="particleCount">2,400</span> PARTICLES <span class="footer-divider"></span> <span>MADE FOR A QUIET NIGHT</span></div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-icon">✦</span><span id="toastText"></span></div>
+  <dialog class="about-modal" id="aboutModal">
+    <button class="modal-close" id="modalClose" aria-label="关闭">×</button>
+    <p class="eyebrow"><span class="eyebrow-line"></span>关于这场雪</p>
+    <h2>一棵由愿望<br><em>组成的树。</em></h2>
+    <p>每一颗粒子都在寻找自己的位置。你可以拖动、点击、等待，它们会以自己的方式闪烁。把这一页分享给你想念的人，或者就留在这里，安静地过几分钟。</p>
+    <div class="modal-meta"><span>01 / 25</span><span>LIGHT STUDY</span><span>2025.12</span></div>
+  </dialog>
+  <script src="music.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
